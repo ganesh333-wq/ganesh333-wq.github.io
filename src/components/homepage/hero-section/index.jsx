@@ -91,7 +91,7 @@ function HeroSection() {
 
         <motion.div
           variants={RISE}
-          className="mt-8 flex items-center justify-center gap-6"
+          className="mt-8 flex items-center justify-center gap-3"
         >
           {SOCIAL_LINKS.map(({ href, Icon, label }) => (
             <a
@@ -100,9 +100,11 @@ function HeroSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="text-gray-500 transition-all duration-300 hover:text-[#16f2b3] hover:scale-125 hover:drop-shadow-[0_0_10px_rgba(22,242,179,0.5)]"
+              className="social-glow-btn"
             >
-              <Icon size={22} />
+              <Icon size={22} className="relative" aria-hidden="true" />
+              <Icon size={22} className="social-glow-btn__tint" aria-hidden="true" />
+              <Icon size={22} className="social-glow-btn__aura" aria-hidden="true" />
             </a>
           ))}
         </motion.div>

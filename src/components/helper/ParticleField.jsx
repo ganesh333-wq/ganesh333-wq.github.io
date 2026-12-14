@@ -605,7 +605,7 @@ function ParticleField() {
             // Snap to rest below a threshold so idle particles fall out of the
             // integration entirely rather than jittering forever.
             if (Math.abs(ox) < 0.01 && Math.abs(oy) < 0.01 &&
-                Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05) {
+              Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05) {
               ox = 0; oy = 0; vx = 0; vy = 0;
             }
 
