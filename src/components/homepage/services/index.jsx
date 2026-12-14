@@ -112,14 +112,18 @@ function Services() {
             </button>
 
             <button
+              type="button"
               onClick={handleExplore}
-              className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition-all duration-300 ${
-                isExpanded
-                  ? "border-[#16f2b3]/60 bg-[#16f2b3]/15 text-[#16f2b3] shadow-[0_0_24px_rgba(22,242,179,0.2)]"
-                  : "border-[#16f2b3]/30 bg-[#16f2b3]/5 text-[#16f2b3] hover:border-[#16f2b3]/60 hover:bg-[#16f2b3]/10 hover:shadow-[0_0_20px_rgba(22,242,179,0.15)]"
+              aria-expanded={isExpanded}
+              aria-controls="services-expanded"
+              className={`btn-explore-glow inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-medium transition-all duration-300 ${
+                isExpanded ? "is-expanded" : ""
               }`}
             >
-              {isExpanded ? "Services Expanded ↑" : `${d.cta.explore.label} ${d.cta.explore.icon}`}
+              <span className="btn-explore-glow__sheen" aria-hidden="true" />
+              <span className="relative z-10 inline-flex items-center gap-2">
+                {isExpanded ? "Services Expanded ↑" : `${d.cta.explore.label} ${d.cta.explore.icon}`}
+              </span>
             </button>
           </div>
 

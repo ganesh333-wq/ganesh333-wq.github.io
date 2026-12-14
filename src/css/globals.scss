@@ -60,8 +60,13 @@ body {
 }
 
 @keyframes particle-field-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* Hero pill buttons — same shine treatment as every other button. */
@@ -100,12 +105,10 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 25%,
-    rgba(255, 255, 255, 0.42) 50%,
-    transparent 75%
-  );
+  background: linear-gradient(115deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.42) 50%,
+      transparent 75%);
   transform: translateX(-130%);
   transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -119,6 +122,159 @@ body {
 .btn-shine:hover::after,
 .hero-action:hover::after {
   transform: translateX(130%);
+}
+
+/* Always-on slow pulsing light glow for "Explore All Services". */
+.btn-explore-glow {
+  position: relative;
+  border-color: rgba(22, 242, 179, 0.42);
+  background: rgba(22, 242, 179, 0.08);
+  color: #16f2b3;
+  box-shadow: 0 0 14px rgba(22, 242, 179, 0.18);
+}
+
+/* Unclipped outer + border glow layer driven via compositor opacity */
+.btn-explore-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  border: 1px solid rgba(22, 242, 179, 0.9);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(22, 242, 179, 0.24),
+    transparent 74%
+  );
+  box-shadow:
+    0 0 24px rgba(22, 242, 179, 0.65),
+    0 0 54px rgba(22, 242, 179, 0.34),
+    inset 0 0 18px rgba(22, 242, 179, 0.26);
+  opacity: 0.72;
+}
+
+/* Clipped inner layer for the periodic starlight sweep */
+.btn-explore-glow__sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.btn-explore-glow__sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.32) 48%,
+    rgba(22, 242, 179, 0.42) 52%,
+    transparent 80%
+  );
+  transform: translateX(-140%);
+}
+
+.btn-explore-glow:hover,
+.btn-explore-glow.is-expanded {
+  border-color: rgba(22, 242, 179, 0.92);
+  background: rgba(22, 242, 179, 0.17);
+  box-shadow:
+    0 0 32px rgba(22, 242, 179, 0.55),
+    0 0 60px rgba(22, 242, 179, 0.24),
+    inset 0 0 18px rgba(22, 242, 179, 0.24);
+}
+
+.btn-explore-glow:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-explore-glow::before,
+  .social-glow-btn::before,
+  .social-glow-btn__tint,
+  .social-glow-btn__aura {
+    animation: explore-glow-pulse 3.6s ease-in-out infinite;
+  }
+
+  .btn-explore-glow__sheen::after {
+    animation: explore-star-sweep 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+}
+
+/* Always-on slow pulsing light glow for hero social icon buttons. */
+.social-glow-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  color: rgb(156, 163, 175);
+  transition: transform 300ms ease, color 300ms ease;
+}
+
+.social-glow-btn::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(22, 242, 179, 0.36),
+    rgba(22, 242, 179, 0.12) 45%,
+    transparent 72%
+  );
+  opacity: 0.72;
+}
+
+.social-glow-btn__tint,
+.social-glow-btn__aura {
+  position: absolute;
+  pointer-events: none;
+  color: #16f2b3;
+  opacity: 0.72;
+}
+
+.social-glow-btn__aura {
+  filter: blur(6px);
+}
+
+.social-glow-btn:hover {
+  color: #16f2b3;
+  transform: scale(1.22);
+}
+
+.social-glow-btn:hover::before,
+.social-glow-btn:hover .social-glow-btn__tint,
+.social-glow-btn:hover .social-glow-btn__aura {
+  opacity: 1;
+}
+
+@keyframes explore-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: scale(0.985);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes explore-star-sweep {
+  0% {
+    transform: translateX(-140%);
+  }
+
+  48%,
+  100% {
+    transform: translateX(140%);
+  }
 }
 
 /* Scroll cue: a hairline with a highlight travelling down it. */
@@ -142,8 +298,13 @@ body {
 }
 
 @keyframes scroll-cue {
-  0% { top: -40%; }
-  100% { top: 100%; }
+  0% {
+    top: -40%;
+  }
+
+  100% {
+    top: 100%;
+  }
 }
 
 /* Cursor-tracking spotlight (position set via --x/--y). Visibility is toggled
@@ -152,11 +313,9 @@ body {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    360px circle at var(--x, 50%) var(--y, 50%),
-    rgba(22, 242, 179, 0.10),
-    transparent 60%
-  );
+  background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%),
+      rgba(22, 242, 179, 0.10),
+      transparent 60%);
 }
 
 /* ---- Section rail (desktop) ---- */
@@ -171,7 +330,9 @@ body {
 }
 
 @media (min-width: 1280px) {
-  .section-rail { display: block; }
+  .section-rail {
+    display: block;
+  }
 }
 
 .section-rail__track {
@@ -274,7 +435,9 @@ body {
 }
 
 @media (min-width: 1280px) {
-  .section-rail-mobile { display: none; }
+  .section-rail-mobile {
+    display: none;
+  }
 }
 
 .section-rail-mobile__label {
@@ -307,9 +470,18 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .particle-field { animation: none; }
-  .hero-scroll-line::after { animation: none; opacity: 0.5; }
-  .cursor-spotlight { display: none; }
+  .particle-field {
+    animation: none;
+  }
+
+  .hero-scroll-line::after {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .cursor-spotlight {
+    display: none;
+  }
 
   .section-rail__progress,
   .section-rail__dot,
@@ -342,10 +514,21 @@ body {
 }
 
 /* Timeline styles */
-#sticky-card-1 { --index: 1; }
-#sticky-card-2 { --index: 2; }
-#sticky-card-3 { --index: 3; }
-#sticky-card-4 { --index: 4; }
+#sticky-card-1 {
+  --index: 1;
+}
+
+#sticky-card-2 {
+  --index: 2;
+}
+
+#sticky-card-3 {
+  --index: 3;
+}
+
+#sticky-card-4 {
+  --index: 4;
+}
 
 .sticky-card {
   top: calc(var(--index) * 4rem);
@@ -393,6 +576,127 @@ body {
   transform: translateY(0);
 }
 
+/* Timeline cards using a scroll/hover 3D flip instead of fade-up. */
+.timeline-item--flip {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+
+.card-flip-stage {
+  perspective: 1400px;
+}
+
+.card-flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.card-flip-inner.is-settled {
+  transform-style: flat;
+}
+
+.card-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg);
+}
+
+.card-flip-face--front {
+  position: relative;
+}
+
+.card-flip-inner.is-settled .card-flip-face--front {
+  transform: none;
+}
+
+.card-flip-face--back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  pointer-events: none;
+}
+
+.card-flip-inner.is-settled .card-flip-face--back {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.card-flip-sheen,
+.card-flip-border {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: 0.75rem;
+  opacity: 0;
+}
+
+.card-flip-sheen {
+  overflow: hidden;
+}
+
+.card-flip-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(22, 242, 179, 0.16) 44%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(130, 40, 236, 0.16) 56%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+}
+
+.card-flip-border {
+  border: 1.5px solid rgba(22, 242, 179, 0.55);
+  box-shadow:
+    0 0 24px rgba(22, 242, 179, 0.22),
+    inset 0 0 18px rgba(130, 40, 236, 0.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-post-flip-active .card-flip-sheen {
+    opacity: 1;
+  }
+
+  .is-post-flip-active .card-flip-sheen::after {
+    animation: card-flip-sheen-sweep 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .is-post-flip-active .card-flip-border {
+    animation: card-flip-border-bloom 1150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes card-flip-sheen-sweep {
+  0% {
+    transform: translateX(-130%);
+  }
+
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes card-flip-border-bloom {
+  0% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
 .timeline-node {
   position: absolute;
   left: -1.94rem;
@@ -417,21 +721,25 @@ body {
   .portfolio-timeline {
     padding-left: 1.5rem;
   }
+
   .portfolio-timeline::before,
   .portfolio-timeline::after {
     left: 0.25rem;
   }
+
   .timeline-node {
     left: -1.69rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .portfolio-timeline::after,
   .timeline-item,
   .timeline-node {
     transition: none;
   }
+
   .timeline-item {
     opacity: 1;
     transform: none;
@@ -457,8 +765,11 @@ body {
 .blink {
   animation: blinker 1s linear infinite;
 }
+
 @keyframes blinker {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -492,11 +803,9 @@ body {
   width: clamp(6rem, 18vw, 14rem);
   margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
   border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    rgba(22, 242, 179, 0.85),
-    rgba(130, 40, 236, 0.12)
-  );
+  background: linear-gradient(90deg,
+      rgba(22, 242, 179, 0.85),
+      rgba(130, 40, 236, 0.12));
 }
 
 .section-header__title {
