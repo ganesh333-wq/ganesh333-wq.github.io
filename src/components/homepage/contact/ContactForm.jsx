@@ -244,17 +244,29 @@ function ContactForm() {
     }
 
     setError({ email: false, required: false });
-    setIsSending(true);
 
-    const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const options = { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY };
+    const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+    const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
+
+    if (!serviceID || !templateID || !publicKey) {
+      toast.error("Email service is not configured for this build.");
+      return;
+    }
+
+    setIsSending(true);
+    const options = { publicKey };
 
     try {
       const res = await emailjs.send(
         serviceID,
         templateID,
-        { ...input, to_email: personalData.email },
+        {
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          to_email: personalData.email,
+        },
         options
       );
 
@@ -270,7 +282,7 @@ function ContactForm() {
         }, 2600);
       }
     } catch (err) {
-      toast.error(err?.text || "Unable to send message right now.");
+      toast.error(err?.text || err?.message || "Unable to send message right now.");
     } finally {
       setIsSending(false);
     }
